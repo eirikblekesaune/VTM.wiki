@@ -1,0 +1,1 @@
+Applications and Projects makes it easier for you and you friends.
