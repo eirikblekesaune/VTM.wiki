@@ -7,3 +7,9 @@ MKtl('give it a name').explore;
 MKtl('give it a name').createDescriptionFile;
 MKtlDesc.openFolder
 ```
+folder stuff
+```supercollider
+MKtlDesc.addFolder
+MKtlDesc.userFolder
+MKtlDesc.defaultFolder
+```
