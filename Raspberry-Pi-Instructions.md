@@ -66,3 +66,84 @@ GPIO.cleanup()
   - `rm -rf SC3plugins/lib`
   - `rm -rf SC3plugins/share`
   - `rm -rf SC3plugins/local`
+
+
+### keep sc alive script
+
+an example of how to set up a python script that monitor and restart supercollider if it stop sending osc (if it crashed)
+
+* install pyosc if needed
+  - `pip install pyosc --pre`
+* make the below script start at bootup
+  - `@reboot cd /home/pi/supercolliderStandaloneRPI2 && python surveillance.py`
+* save the following python code as '/home/pi/supercolliderStandaloneRPI2/surveillance.py'
+
+```python
+#!/usr/bin/env python
+
+#a script for checking if sc is alive
+#send it an osc message once every x second
+#else sc + jack will be forcefully restarted
+
+#first install pyosc with this command...
+#   pip install pyosc --pre
+
+import subprocess
+from time import sleep
+from threading import Thread
+from OSC import OSCServer
+
+TIMEOUT= 30     #in seconds
+OSCPORT= 50005  #network port
+
+def oscInput(addr, tags, stuff, source):
+       global received
+       received= True
+def timeout(): #called when no osc message received for x seconds
+       subprocess.call(['pkill', 'sclang'])
+       subprocess.call(['pkill', 'scsynth'])
+       subprocess.call(['pkill', 'jackd'])
+       p= subprocess.Popen(['xvfb-run', './autostart.sh'])
+
+server= OSCServer(('0.0.0.0', OSCPORT)) #receive from everywhere on port x
+server.addDefaultHandlers() #for dealing with unmatched messages
+server.addMsgHandler('/alive', oscInput)
+server_thread= Thread(target= server.serve_forever)
+server_thread.start()
+print server
+received= True
+
+try:
+       while received:
+               received= False
+               sleep(TIMEOUT)
+               if not received:
+                       print 'timeout!!!!'
+                       timeout()
+                       received= True
+except KeyboardInterrupt:
+       print 'closing'
+server.close()
+server_thread.join()
+print 'done'
+```
+
+then from sc do something like this to send a keep alive message from sclang
+
+```supercollider
+Routine.run({
+	inf.do{
+		NetAddr("127.0.0.1", 50005).sendMsg(\alive);
+		25.wait;  //25 seconds
+	};
+});
+```
+
+or let scsynth send the keep alive message via sclang like this
+
+```supercollider
+(
+SynthDef(\alive, {var dur= 25; SendReply.kr(Impulse.kr(1/dur), '/alive', 1)}).play;  //dur in seconds
+OSCdef(\alive, {|msg| NetAddr("127.0.0.1", 50005).sendMsg(\alive)}, \alive);
+)
+```
