@@ -11,7 +11,7 @@ this will result in a rpi that can be run either as headless or with the full sc
   - finish and reboot
 * `sudo apt-get update`
 * `sudo apt-get upgrade` #might take a while
-* `sudo apt-get install tmux`
+* `sudo apt-get install tmux xvfb`
 * follow the installation instructions [here](https://github.com/redFrik/supercolliderStandaloneRPI2#installation)
   - `sudo apt-get install libqt5webkit5 libqt5sensors5 libqt5positioning5 libqt5concurrent5 libfftw3-bin libcwiid1`
   - `git clone https://github.com/redFrik/supercolliderStandaloneRPI2 --depth 1`
@@ -19,7 +19,8 @@ this will result in a rpi that can be run either as headless or with the full sc
   - `cp supercolliderStandaloneRPI2/sc_ide_conf_temp.yaml ~/.config/SuperCollider/sc_ide_conf.yaml`
 * now start sclang and install the required Quarks
   - `cd supercolliderStandaloneRPI2`
-  - `export DISPLAY=:0.0` #only if you are logged in via ssh
+  - `./sclang -a -l sclang.yaml` #ALT1 - if you have a screen attached
+  - `xvfb-run --auto-servernum ./sclang -a -l sclang.yaml` #ALT2 - only if you are logged in via ssh
   - `./sclang -a -l sclang.yaml`
   - `> Quarks.install("UnitTesting")`
   - `> Quarks.install("API")`
@@ -45,7 +46,6 @@ this will result in a rpi that can be run either as headless or with the full sc
     postInlineWarnings: false
     ```
 * try to start sclang and if the class library compiles we make supercollider autostart by following the instructions [here](https://github.com/redFrik/supercolliderStandaloneRPI2#autostart)
-  - `sudo apt-get install xvfb`
   - `crontab -e` #and add the following line to the end
   - `@reboot cd /home/pi/supercolliderStandaloneRPI2 && xvfb-run ./autostart.sh`
 
