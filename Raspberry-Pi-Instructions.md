@@ -144,8 +144,6 @@ verify that your sd card is mounted at /dev/disk2 and then do...
 
 `sudo dd bs=4m if=/dev/rdisk2 of=/Users/asdf/Desktop/ting2backup20170525.img`
 
-if you get an incomplete file and 'resource busy' error, do `sudo diskutil unmountDisk /dev/disk2` before the dd command.
-
 with a 16gb card this process takes ~4.5min and it can easily be restored with <http://etcher.io>
 
 ## additional and/or old instructions
