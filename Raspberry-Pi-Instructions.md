@@ -1,11 +1,16 @@
 
 ## install jessie, sc standalone and vtm on raspberry pi 3
 
+this will result in a rpi that can be run either as headless or with the full scide including VTM gui.
+
 * burn image or etch .zip (2017-04-10-raspbian-jessie.zip) to SD card <https://www.etcher.io/>
 * connect ethernet, screen, and keyboard
-* `sudo raspi-config` - go to interfaces and enable ssh
+* `sudo raspi-config`
+  - Change User Password
+  - enable SSH in Interfacing Options
+  - finish and reboot
 * `sudo apt-get update`
-* `sudo apt-get upgrade` #optional
+* `sudo apt-get upgrade` #might take a while
 * follow the installation instructions [here](https://github.com/redFrik/supercolliderStandaloneRPI2#installation)
   - `sudo apt-get install libqt5webkit5 libqt5sensors5 libqt5positioning5 libqt5concurrent5 libfftw3-bin libcwiid1`
   - `git clone https://github.com/redFrik/supercolliderStandaloneRPI2 --depth 1`
@@ -13,7 +18,7 @@
   - `cp supercolliderStandaloneRPI2/sc_ide_conf_temp.yaml ~/.config/SuperCollider/sc_ide_conf.yaml`
 * now start sclang and install the required Quarks
   - `cd supercolliderStandaloneRPI2`
-  - `export DISPLAY=:0.0` #only if you logged in via ssh
+  - `export DISPLAY=:0.0` #only if you are logged in via ssh
   - `./sclang -a -l sclang.yaml`
   - `> Quarks.install("UnitTesting")`
   - `> Quarks.install("API")`
@@ -33,10 +38,17 @@
   - `sudo apt-get install xvfb`
   - `crontab -e` #and add the following line to the end
   - `@reboot cd /home/pi/supercolliderStandaloneRPI2 && xvfb-run ./autostart.sh`
-* next edit autostart.sh...
+
+NOTE: here could be a good moment to make a copy of the sd card to an image file (see backup below). then you can save setup time by burning this image that now includes raspbian, sc and vtm.
+
+* `sudo raspi-config`
+  - edit Hostname (e.g. ting2)
+  - finish
+* set up static ip like below
+* optionally set up a shutdown script like below
+* last edit autostart.sh...
   - `nano /home/pi/supercolliderStandaloneRPI2/autostart.sh`
-???
-* last set up static ip and shutdown script like below.
+  - make it load the vtm???
 
 ## how to solve problem with mounting a usb drive:
 
@@ -86,7 +98,7 @@ note this is for raspbian jessie (things work differently on older versions)
   - `sudo nano /etc/dhcpcd.conf`
     ```
     interface wlan0
-    static ip_address=192.168.1.159/24
+    static ip_address=192.168.1.150/24
     static routers=192.168.1.1
     static domain_name_servers=192.168.1.1
     ```
@@ -109,7 +121,9 @@ verify that your sd card is mounted at /dev/disk2 and then do...
 
 `sudo dd bs=4m if=/dev/rdisk2 of=/Users/asdf/Desktop/ting2backup20170525.img`
 
-with a 16gb card this process takes ~5min and it can easily be restored with <http://etcher.io>
+if you get an incomplete file and 'resource busy' error, do `sudo diskutil unmountDisk /dev/disk2` before the dd command.
+
+with a 16gb card this process takes ~4.5min and it can easily be restored with <http://etcher.io>
 
 ## additional and/or old instructions
 
