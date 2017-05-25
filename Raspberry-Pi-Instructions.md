@@ -39,6 +39,32 @@ GPIO.cleanup()
   - #and add the following…
   - `@reboot python /home/pi/shutdown.py`
 
+## static ip wlan0
+
+note this is for raspbian jessie (things work differently on older versions)
+
+* ssh to a raspberry and edit this file...
+  - `sudo nano /etc/wpa_supplicant/wpa_supplicant.conf`
+
+* add the following lines...
+
+```
+network={
+        ssid="myssid"
+        psk="mypassword"
+}
+```
+
+* then edit this file and add the relevant ip addresses...
+  - `sudo nano /etc/dhcpcd.conf`
+
+```
+interface wlan0
+static ip_address=192.168.1.159/24
+static routers=192.168.1.1
+static domain_name_servers=192.168.1.1
+```
+
 ## rsync to copy over
 
 run this on osx. it will copy the folder VTM to a raspberry pi and put it in /home/pi/SCClasses. if the files are already there it will only copy over any changes.
@@ -46,6 +72,18 @@ run this on osx. it will copy the folder VTM to a raspberry pi and put it in /ho
 `rsync -av --delete --exclude='.git/' --exclude='.DS_Store' -e ssh VTM pi@raspberrypi.local:SCClasses`
 
 use `-nav` to dry-run (the -n flag will make rsync just list what files will be overwritten/deleted).
+
+## backup the sd card
+
+insert the sd card into a mac osx laptop and type
+
+`diskutil list`
+
+verify that your sd card is mounted at /dev/disk2 and then do...
+
+`sudo dd bs=4m if=/dev/rdisk2 of=/Users/asdf/Desktop/ting2backup20170525.img`
+
+with a 16gb card this process takes ~15min and it can easily be restored with <http://etcher.io>
 
 ## additional
 
