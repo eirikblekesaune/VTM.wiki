@@ -21,7 +21,6 @@ this will result in a rpi that can be run either as headless or with the full sc
   - `cd supercolliderStandaloneRPI2`
   - `./sclang -a -l sclang.yaml` #ALT1 - if you have a screen attached
   - `xvfb-run --auto-servernum ./sclang -a -l sclang.yaml` #ALT2 - only if you are logged in via ssh
-  - `./sclang -a -l sclang.yaml`
   - `> Quarks.install("UnitTesting")`
   - `> Quarks.install("API")`
   - `> 0.exit`
