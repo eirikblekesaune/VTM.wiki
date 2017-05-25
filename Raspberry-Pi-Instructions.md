@@ -39,6 +39,15 @@ GPIO.cleanup()
   - #and add the following…
   - `@reboot python /home/pi/shutdown.py`
 
+## rsync to copy over
+
+run this on osx.  it will copy the folder VTM to a raspberry pi and put it in /home/pi/SCClasses
+if the files are already there it will only copy over any changes.
+
+`rsync -av --delete --exclude='.git/' --exclude='.DS_Store' -e ssh VTM pi@raspberrypi.local:SCClasses`
+
+use the -n flag to dry-run `-nav` (just list what files will be overwritten/deleted).
+
 ## additional
 
 ### if needed.. build and include sc3-plugins on raspberry pi
