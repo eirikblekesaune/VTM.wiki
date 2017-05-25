@@ -11,6 +11,7 @@ this will result in a rpi that can be run either as headless or with the full sc
   - finish and reboot
 * `sudo apt-get update`
 * `sudo apt-get upgrade` #might take a while
+* `sudo apt-get install tmux`
 * follow the installation instructions [here](https://github.com/redFrik/supercolliderStandaloneRPI2#installation)
   - `sudo apt-get install libqt5webkit5 libqt5sensors5 libqt5positioning5 libqt5concurrent5 libfftw3-bin libcwiid1`
   - `git clone https://github.com/redFrik/supercolliderStandaloneRPI2 --depth 1`
@@ -23,18 +24,27 @@ this will result in a rpi that can be run either as headless or with the full sc
   - `> Quarks.install("UnitTesting")`
   - `> Quarks.install("API")`
   - `> 0.exit`
+* install VTM and MIDIDevice from git
+  - `mkdir ~/SCClasses`
+  - `cd ~/SCClasses`
+  - `git clone https://github.com/blacksound/VTM.git`
+  - `git clone https://github.com/blacksound/MIDIDevice.git`
 * then edit and add VTM paths to the sclang.yaml file
-  - `nano supercolliderStandaloneRPI2/sclang.yaml`
+  - `nano ~/supercolliderStandaloneRPI2/sclang.yaml`
     ```
     includePaths:
         - ./share/system/SCClassLibrary
         - ./share/system/Extensions
         - ./share/user/Extensions
+        - /home/pi/supercolliderStandaloneRPI2/share/user/downloaded-quarks/UnitTesting
+        - /home/pi/supercolliderStandaloneRPI2/share/user/downloaded-quarks/API
         - /home/pi/SCClasses/VTM
         - /home/pi/SCClasses/MIDIDevice
+    excludePaths:
+        []
     postInlineWarnings: false
     ```
-* try to start it and if the class library compiles we make supercollider autostart by following the instructions [here](https://github.com/redFrik/supercolliderStandaloneRPI2#autostart)
+* try to start sclang and if the class library compiles we make supercollider autostart by following the instructions [here](https://github.com/redFrik/supercolliderStandaloneRPI2#autostart)
   - `sudo apt-get install xvfb`
   - `crontab -e` #and add the following line to the end
   - `@reboot cd /home/pi/supercolliderStandaloneRPI2 && xvfb-run ./autostart.sh`
@@ -43,7 +53,7 @@ NOTE: here could be a good moment to make a copy of the sd card to an image file
 
 * `sudo raspi-config`
   - edit Hostname (e.g. ting2)
-  - finish
+  - finish and reboot
 * set up static ip like below
 * optionally set up a shutdown script like below
 * last edit autostart.sh...
@@ -100,7 +110,7 @@ note this is for raspbian jessie (things work differently on older versions)
     interface wlan0
     static ip_address=192.168.1.150/24
     static routers=192.168.1.1
-    static domain_name_servers=192.168.1.1
+    static domain_name_servers=192.168.1.1 8.8.8.8
     ```
 
 ## rsync to copy over
