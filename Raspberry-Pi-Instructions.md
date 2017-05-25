@@ -58,7 +58,20 @@ NOTE: here could be a good moment to make a copy of the sd card to an image file
 * optionally set up a shutdown script like below
 * last edit autostart.sh...
   - `nano /home/pi/supercolliderStandaloneRPI2/autostart.sh`
-  - make it load the vtm???
+  - make it look like this...
+    ```
+    #!/bin/sh
+    tmux has-session -t sc
+    if [ $? != 0 ]; then
+            tmux new-session -s sc -d
+            tmux send-keys -t sc 'xvfb-run ./sclang -a -l sclang.yaml ~/g_16/ting/tingStartup.scd' C-m
+    fi
+    ```
+* and make autostart.sh run at boot with
+  - `crontab -e` #and add the following to the end
+    ```
+    @reboot cd /home/pi/supercolliderStandaloneRPI2 && xvfb-run ./autostart.sh
+    ```
 
 ## how to solve problem with mounting a usb drive:
 
@@ -137,7 +150,7 @@ with a 16gb card this process takes ~4.5min and it can easily be restored with <
 
 ## additional and/or old instructions
 
-### install jessie on raspberry pi and amend settings
+### OLD install jessie on raspberry pi and amend settings
 
 * burn image or etch .zip to SD card <https://www.etcher.io/>
 * boot raspberry ...
@@ -145,7 +158,7 @@ with a 16gb card this process takes ~4.5min and it can easily be restored with <
 * enable VNC (in raspi-config)
 * set gpu_mem to `192` via the desktop environment or edit in `/boot/config.txt`
 
-### if needed.. build and include sc3-plugins on raspberry pi
+### OLD if needed.. build and include sc3-plugins on raspberry pi
 * if not already done, install cmake
   - `sudo apt-get update && sudo apt-get upgrade`
   - then `sudo apt-get install cmake`
@@ -172,7 +185,14 @@ with a 16gb card this process takes ~4.5min and it can easily be restored with <
   - `rm -rf SC3plugins/local`
 
 
-### keep sc alive script
+### TEMP how to use old VTM (g_16) with new supercolliderStandaloneRPI2 (above)
+
+this is what i did to ting2 - it is now running supercolliderStandaloneRPI2 but with the old code from g_16
+
+* install following the instructions at the top of this page
+* but copy over SCClasses and g_16 folders from another ting - replacing the fresh git clones
+
+### OPTIONAL keep sc alive script
 
 an example of how to set up a python script that monitor and restart supercollider if it stop sending osc (if it crashed)
 
