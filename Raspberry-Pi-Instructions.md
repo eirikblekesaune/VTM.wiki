@@ -25,8 +25,7 @@ this will result in a rpi that can be run either as headless or with the full sc
   - `> Quarks.install("API")`
   - `> 0.exit`
 * install VTM and MIDIDevice from git
-  - `mkdir ~/SCClasses`
-  - `cd ~/SCClasses`
+  - `mkdir ~/SCClasses && cd ~/SCClasses`
   - `git clone https://github.com/blacksound/VTM.git`
   - `git clone https://github.com/blacksound/MIDIDevice.git`
 * then edit and add VTM paths to the sclang.yaml file
@@ -44,11 +43,8 @@ this will result in a rpi that can be run either as headless or with the full sc
         []
     postInlineWarnings: false
     ```
-* try to start sclang and if the class library compiles we make supercollider autostart by following the instructions [here](https://github.com/redFrik/supercolliderStandaloneRPI2#autostart)
-  - `crontab -e` #and add the following line to the end
-  - `@reboot cd /home/pi/supercolliderStandaloneRPI2 && xvfb-run ./autostart.sh`
 
-NOTE: here could be a good moment to make a copy of the sd card to an image file (see backup below). then you can save setup time by burning this image that now includes raspbian, sc and vtm.
+NOTE: here could be a good moment to double check that the class library is compiling and then make a copy of the sd card to an image file (see backup below). then you can save setup time by burning this image that now includes raspbian, sc and vtm.
 
 * `sudo raspi-config`
   - edit Hostname (e.g. ting2)
