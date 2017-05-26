@@ -2,6 +2,9 @@
 ## install jessie, sc standalone and vtm on raspberry pi 3
 
 this will result in a rpi that can be run either as headless or with the full scide including VTM gui.
+the sclang.yaml file and the autostart.sh script are both in ~/supercolliderStandaloneRPI2.
+VTM is in ~/SCClasses and can be updated with `git pull` (or overwritten with rsync).
+project specific code is in ~/g_16/ting and you edit the autostart.sh to start it at boot.
 
 * burn image or etch .zip (2017-04-10-raspbian-jessie.zip) to SD card <https://www.etcher.io/>
 * connect ethernet, screen, and keyboard
@@ -10,7 +13,7 @@ this will result in a rpi that can be run either as headless or with the full sc
   - enable SSH in Interfacing Options
   - finish and reboot
 * `sudo apt-get update`
-* `sudo apt-get upgrade` #might take a while
+* `sudo apt-get upgrade` #optional - takes a while
 * `sudo apt-get install tmux xvfb`
 * follow the installation instructions [here](https://github.com/redFrik/supercolliderStandaloneRPI2#installation)
   - `sudo apt-get install libqt5webkit5 libqt5sensors5 libqt5positioning5 libqt5concurrent5 libfftw3-bin libcwiid1`
@@ -20,7 +23,7 @@ this will result in a rpi that can be run either as headless or with the full sc
 * now start sclang and install the required Quarks
   - `cd supercolliderStandaloneRPI2`
   - `./sclang -a -l sclang.yaml` #ALT1 - if you have a screen attached
-  - `xvfb-run --auto-servernum ./sclang -a -l sclang.yaml` #ALT2 - only if you are logged in via ssh
+  - `xvfb-run --auto-servernum ./sclang -a -l sclang.yaml` #ALT2 - if you are logged in via ssh
   - `> Quarks.install("UnitTesting")`
   - `> Quarks.install("API")`
   - `> 0.exit`
