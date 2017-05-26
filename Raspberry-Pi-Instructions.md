@@ -26,6 +26,7 @@ project specific code is in ~/g_16/ting and you edit the autostart.sh to start i
   - `xvfb-run --auto-servernum ./sclang -a -l sclang.yaml` #ALT2 - if you are logged in via ssh
   - `> Quarks.install("UnitTesting")`
   - `> Quarks.install("API")`
+  - `> Quarks.install("Modality-toolkit")`
   - `> 0.exit`
 * install VTM and MIDIDevice from git
   - `mkdir ~/SCClasses && cd ~/SCClasses`
@@ -40,6 +41,7 @@ project specific code is in ~/g_16/ting and you edit the autostart.sh to start i
         - ./share/user/Extensions
         - /home/pi/supercolliderStandaloneRPI2/share/user/downloaded-quarks/UnitTesting
         - /home/pi/supercolliderStandaloneRPI2/share/user/downloaded-quarks/API
+        - /home/pi/supercolliderStandaloneRPI2/share/user/downloaded-quarks/Modality-toolkit
         - /home/pi/SCClasses/VTM
         - /home/pi/SCClasses/MIDIDevice
     excludePaths:
@@ -155,6 +157,14 @@ verify that your sd card is mounted at /dev/disk2 and then do...
 `sudo dd bs=4m if=/dev/rdisk2 of=/Users/asdf/Desktop/ting2backup20170525.img`
 
 with a 16gb card this process takes ~4.5min and it can easily be restored with <http://etcher.io>
+
+## run scsynth in headless
+
+* to boot scsynth you first need to start jackd in a controlled manner. with an usb soundcard connected add this to autostart.sh...
+  - `/usr/bin/jackd -P75 -dalsa -dhw:1 -p1024 -n3 -s -r44100 &`
+  - then use `s.waitForBoot` in your project code
+
+with the built in sound use `-dhw:0` and when starting manually from ssh do `export DISPLAY=:0.0` before trying to start jackd with `jackd -P75 -dalsa -dhw:1 -p1024 -n3 -s -r44100 &`
 
 ## run rpi with a monitor
 
