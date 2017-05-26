@@ -81,33 +81,37 @@ NOTE: here could be a good moment to double check that the class library is comp
   - `sudo mount -t vfat -o uid=pi,gid=pi /dev/sda1 /media/usb`
   - `ls /media/usb`
 
-## shutdown.py for raspberry pi
+## shutdown for raspberry pi
 
-* to have a button turn off the rpi, use the following python script
-```python
-#!/bin/python
-import RPi.GPIO as GPIO
-import os
-pin= 3
-GPIO.setmode(GPIO.BCM)
-GPIO.setup(pin, GPIO.IN)
-try:
-    GPIO.wait_for_edge(pin, GPIO.FALLING)
-    os.system("sudo halt -p")
-except:
-    pass
-GPIO.cleanup()
-```
+to have a button turn off the rpi do the following...
+
+  * save this python script as 'shutdown.py' in /home/pi
+  ```python
+  #!/bin/python
+  import RPi.GPIO as GPIO
+  import os
+  pin= 3
+  GPIO.setmode(GPIO.BCM)
+  GPIO.setup(pin, GPIO.IN)
+  try:
+      GPIO.wait_for_edge(pin, GPIO.FALLING)
+      os.system("sudo halt -p")
+  except:
+      pass
+  GPIO.cleanup()
+  ```
 
 * then edit crontab
   - `crontab -e` #and add the following...
   - `@reboot python /home/pi/shutdown.py`
 
-* to have the rpi turn off from a network command...
-  ```supercollider
-  //add this to your project code
+to have the rpi turn off from a network command...
+  * add this somewhere to your rpi project code...
+  ```
   OSCFunc({|msg| msg.postln; "sudo halt -p".unixCmd}, \shutdown, recvPort: 52705);
-  //broadcast message to turn off all rpis on the network
+  ```
+  * then use a broadcast message like this to turn off all rpis on the network
+  ```
   NetAddr("192.168.1.255", 52705).sendMsg(\shutdown);
   ```
 
@@ -151,6 +155,28 @@ verify that your sd card is mounted at /dev/disk2 and then do...
 `sudo dd bs=4m if=/dev/rdisk2 of=/Users/asdf/Desktop/ting2backup20170525.img`
 
 with a 16gb card this process takes ~4.5min and it can easily be restored with <http://etcher.io>
+
+## run rpi with a monitor
+
+connect a hdmi screen (projector or monitor) plus usb keyboard and mouse. start the rpi and open a terminal window.
+
+* optionally stop any sclang that has been autostarted with...
+  ```
+  pkill sclang
+  ```
+
+* if you want to use a soundcard start jack with this command in terminal...
+  ```
+  qjackctl
+  ```
+  - select soundcard (under setup/interfaces)
+  - if usb soundcard also set periods to 3
+  - start jack by clicking the play icon
+
+* open a new terminal window and type the following to start scide...
+  - `cd supercolliderStandaloneRPI2`
+  - `export PATH=.:$PATH`
+  - `scide`
 
 ## additional and/or old instructions
 
