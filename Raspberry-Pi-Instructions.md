@@ -83,7 +83,7 @@ NOTE: here could be a good moment to double check that the class library is comp
 
 ## shutdown.py for raspberry pi
 
-* use the following python script
+* to have a button turn off the rpi, use the following python script
 ```python
 #!/bin/python
 import RPi.GPIO as GPIO
@@ -102,6 +102,14 @@ GPIO.cleanup()
 * then edit crontab
   - `crontab -e` #and add the following...
   - `@reboot python /home/pi/shutdown.py`
+
+* to have the rpi turn off from a network command...
+  ```supercollider
+  //add this to your project code
+  OSCFunc({|msg| msg.postln; "sudo halt -p".unixCmd}, \shutdown, recvPort: 52705);
+  //broadcast message to turn off all rpis on the network
+  NetAddr("192.168.1.255", 52705).sendMsg(\shutdown);
+  ```
 
 ## static ip wlan0
 
