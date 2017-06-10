@@ -14,7 +14,7 @@ project specific code is in ~/g_16/ting and you edit the autostart.sh to start i
   - finish and reboot
 * `sudo apt-get update`
 * `sudo apt-get upgrade` #optional - takes a while
-* `sudo apt-get install tmux xvfb`
+* `sudo apt-get install tmux xvfb vim`
 * follow the installation instructions [here](https://github.com/redFrik/supercolliderStandaloneRPI2#installation)
   - `sudo apt-get install libqt5webkit5 libqt5sensors5 libqt5positioning5 libqt5concurrent5 libfftw3-bin libcwiid1`
   - `git clone https://github.com/redFrik/supercolliderStandaloneRPI2 --depth 1`
